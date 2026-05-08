@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+
+/* =========================
+   LIGHT THEME
+========================= */
+@theme {
+
+  /* PAGE */
+  --color-background: #fdfdfd;
+  --color-foreground: hsl(222 47% 11%);
+
+  /* CARD / SIDEBAR / HEADER */
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(222 47% 11%);
+
+  /* POPOVER */
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(222 47% 11%);
+
+  /* PRIMARY */
+  --color-primary: hsl(221 83% 53%);
+  --color-primary-foreground: hsl(210 40% 98%);
+
+  /* SECONDARY */
+  --color-secondary: hsl(210 40% 96%);
+  --color-secondary-foreground: hsl(222 47% 11%);
+
+  /* MUTED */
+  --color-muted: hsl(210 40% 96%);
+  --color-muted-foreground: hsl(215 16% 47%);
+
+  /* BORDER */
+  --color-border: hsl(214 32% 91%);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+.dark {
+
+  --color-background: hsl(222 47% 11%);
+  --color-foreground: hsl(210 40% 98%);
+
+  --color-card: hsl(222 47% 13%);
+  --color-card-foreground: hsl(210 40% 98%);
+
+  --color-popover: hsl(222 47% 13%);
+  --color-popover-foreground: hsl(210 40% 98%);
+
+  --color-primary: hsl(217 91% 60%);
+  --color-primary-foreground: hsl(222 47% 11%);
+
+  --color-secondary: hsl(217 32% 17%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+
+  --color-muted: hsl(217 32% 17%);
+  --color-muted-foreground: hsl(215 20% 65%);
+
+  --color-border: hsl(217 32% 17%);
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+  font-family: "Geist", sans-serif;
+  font-optical-sizing: auto;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 14px;
+}
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  background-color: var(--color-card);
+
+  @apply w-64;
+  @apply min-w-64;
+  @apply h-full;
+  @apply flex;
+  min-height: 100vh;
+  @apply flex-col;
+  @apply justify-between;
+  @apply py-2;
+  @apply px-2;
+
+  border-right: 1px solid var(--color-border);
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  background-color: var(--color-card);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background-color: var(--color-card);
+
+  border-top: 1px solid var(--color-border);
+}
