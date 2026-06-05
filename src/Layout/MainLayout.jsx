@@ -2,6 +2,7 @@ import React from 'react'
 import Sidebar from '../componets/Sidebar'
 import Header from '../componets/Header'
 import Footer from '../componets/Footer'
+import { Outlet } from 'react-router-dom'
 
 
 const MainLayout = ({children}) => {
@@ -12,7 +13,7 @@ const MainLayout = ({children}) => {
            <div className='screen-container grid grid-rows-[auto_1fr_auto]  h-screen grow' >
               <Header/>
               <main className=' flex flex-col h-full overflow-auto p-2'>
-                 {children}
+                <Outlet/>
               </main>
               <Footer/>
            </div>

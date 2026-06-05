@@ -24,8 +24,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { FormateDate } from "@/utils/FormateDate";
 
-const DataTable = ({ columns, data, enable_pagination = false,  page_size = 5, maxHeightTable = '100%'}) => {
+const DataTable = ({ columns, data, enable_pagination = false,  page_size = 5, isCheckBox=false, maxHeightTable = '100%'}) => {
 
     /* SORTING */
     const [sorting, set_sorting] = useState([])
@@ -39,7 +40,6 @@ const DataTable = ({ columns, data, enable_pagination = false,  page_size = 5, m
     /* CHECKBOX COLUMN */
     const selection_column = {
         id: "select",
-
         size: 50,
 
         header: ({ table }) => (
@@ -74,7 +74,7 @@ const DataTable = ({ columns, data, enable_pagination = false,  page_size = 5, m
         data,
 
         /* ADD CHECKBOX COLUMN */
-        columns: [selection_column, ...columns],
+        columns:  isCheckBox ? [selection_column, ...columns] : [...columns],
 
         state: {
             sorting,
@@ -223,7 +223,8 @@ const DataTable = ({ columns, data, enable_pagination = false,  page_size = 5, m
 
                                             {flexRender(
                                                 cell.column.columnDef.cell,
-                                                cell.getContext()
+                                                cell.getContext(),
+                                               
                                             )}
 
                                         </TableCell>
